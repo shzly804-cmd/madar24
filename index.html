@@ -3,101 +3,759 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مدار 24 | فيسبوك</title>
+  <title>مدار 24 | MADAR 24</title>
 
   <meta property="og:title" content="مدار 24 | MADAR 24" />
-  <meta property="og:description" content="تابع صفحة مدار 24 الرسمية على فيسبوك." />
+  <meta property="og:description" content="منصة مدار 24 — القسم الرئيسي، آخر الأخبار، الرياضة، الطب والصحة العامة، الثقافة، المعرفة، والتسوق." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://shzly804-cmd.github.io/madar24/" />
   <meta name="theme-color" content="#0b1120" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1a2642;
+      --border: rgba(148, 163, 184, 0.14);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #6366f1;
+      --green: #10b981;
+      --sports: #22c55e;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --fb: #1877f2;
+      --radius: 16px;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: 'Cairo', system-ui, sans-serif;
-      background: radial-gradient(circle at top, #172554 0%, #0b1120 60%);
-      color: #f8fafc;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 42%);
+      color: var(--text);
+      line-height: 1.7;
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 20px;
     }
 
-    .card {
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
       width: 100%;
-      max-width: 420px;
-      background: #131c31;
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 20px;
-      padding: 36px 24px;
-      text-align: center;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 16px;
     }
 
-    .logo {
-      width: 68px;
-      height: 68px;
+    /* ===== نافذة الاختيار الترحيبية ===== */
+    .welcome-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 10, 22, 0.88);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .welcome-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .welcome-box {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(180deg, #16223b 0%, #0f172a 100%);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 22px;
+      padding: 32px 22px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .welcome-logo {
+      width: 64px;
+      height: 64px;
       border-radius: 18px;
-      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       display: grid;
       place-items: center;
-      font-size: 1.8rem;
+      font-size: 1.7rem;
       font-weight: 800;
       color: #fff;
-      margin: 0 auto 18px;
+      margin: 0 auto 14px;
     }
 
-    h1 {
-      font-size: 1.7rem;
+    .welcome-box h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .welcome-box p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 22px;
+    }
+
+    .choice-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .choice-fb {
+      background: var(--fb);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(24, 119, 242, 0.35);
+    }
+
+    .choice-browse {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+
+    /* ===== الشريط العلوي ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      color: #fff;
+    }
+
+    .nav-fb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--fb);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 0 0 12px;
+      scrollbar-width: none;
+    }
+
+    .chips::-webkit-scrollbar { display: none; }
+
+    .chip {
+      white-space: nowrap;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .chip.active,
+    .chip:hover {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    /* ===== الواجهة ===== */
+    .hero {
+      padding: 30px 0 16px;
+      text-align: center;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.65rem, 5vw, 2.3rem);
       font-weight: 800;
       margin-bottom: 8px;
     }
 
-    p {
-      color: #94a3b8;
+    .hero p {
+      color: var(--muted);
       font-size: 0.95rem;
-      margin-bottom: 24px;
+      max-width: 600px;
+      margin: 0 auto 18px;
     }
 
-    .btn-fb {
+    .search-input {
+      width: 100%;
+      max-width: 520px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--accent); }
+
+    /* ===== الأقسام ===== */
+    section {
+      padding: 24px 0 8px;
+      scroll-margin-top: 112px;
+    }
+
+    .section-head {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-      padding: 14px 20px;
-      border-radius: 12px;
-      background: #1877f2;
-      color: #fff;
-      text-decoration: none;
-      font-size: 1.05rem;
-      font-weight: 700;
-      box-shadow: 0 8px 24px rgba(24, 119, 242, 0.35);
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      justify-content: space-between;
+      margin-bottom: 14px;
     }
 
-    .btn-fb:active {
-      transform: scale(0.98);
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
+
+    .section-title::before {
+      content: "";
+      width: 5px;
+      height: 20px;
+      border-radius: 4px;
+      background: var(--accent);
+    }
+
+    .section-title.main-feed::before { background: var(--fb); }
+    .section-title.health::before { background: var(--green); }
+    .section-title.sports::before { background: var(--sports); }
+    .section-title.news::before { background: var(--rose); }
+    .section-title.culture::before { background: var(--amber); }
+    .section-title.shop::before { background: var(--accent-2); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 900px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* شارة اسم القسم فوق كل منشور */
+    .card-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      width: fit-content;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+    }
+
+    .tag-fb-main { background: rgba(24, 119, 242, 0.2); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.35); }
+    .tag-health { background: rgba(16, 185, 129, 0.14); color: #34d399; }
+    .tag-sports { background: rgba(34, 197, 94, 0.14); color: #4ade80; }
+    .tag-news { background: rgba(244, 63, 94, 0.14); color: #fb7185; }
+    .tag-culture { background: rgba(245, 158, 11, 0.14); color: #fbbf24; }
+    .tag-shop { background: rgba(99, 102, 241, 0.18); color: #a5b4fc; }
+
+    .card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.45;
+      margin-top: 4px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .fb-feed-box {
+      background: var(--surface);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .fb-embed-wrap {
+      margin-top: 10px;
+      width: 100%;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+    }
+
+    .price { color: #34d399; font-size: 1rem; font-weight: 800; }
+
+    .buy-btn {
+      background: var(--accent-2);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .cta-box {
+      margin: 28px 0 10px;
+      background: linear-gradient(135deg, rgba(24, 119, 242, 0.18), rgba(19, 28, 49, 0.95));
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .btn-fb-lg {
+      display: inline-flex;
+      background: var(--fb);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    footer {
+      margin-top: 32px;
+      padding: 22px 0 32px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .hidden-item { display: none !important; }
   </style>
 </head>
-<body>
-  <main class="card">
-    <div class="logo">M</div>
-    <h1>مدار 24</h1>
-    <p>اضغط على الزر أدناه للانتقال مباشرة إلى صفحتنا الرسمية على فيسبوك.</p>
-    <a class="btn-fb" href="https://www.facebook.com/profile.php?id=61598045017624" target="_blank" rel="noopener noreferrer">
-      الدخول إلى صفحة فيسبوك
-    </a>
+<body class="modal-open">
+
+  <!-- نافذة الاختيار الترحيبية -->
+  <div class="welcome-overlay" id="welcomeModal" role="dialog" aria-modal="true">
+    <div class="welcome-box">
+      <div class="welcome-logo">M</div>
+      <h2>مرحباً بك في مدار 24</h2>
+      <p>اختر كيف تود المتابعة الآن:</p>
+      <div class="choice-stack">
+        <a class="choice-btn choice-fb" href="https://www.facebook.com/profile.php?id=61598045017624" target="_blank" rel="noopener noreferrer">
+          1. الانتقال إلى صفحتنا في فيسبوك
+        </a>
+        <button class="choice-btn choice-browse" id="browseBtn" type="button">
+          2. المواصلة للتصفح هنا...
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- الشريط العلوي -->
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a href="#top" class="brand">
+          <span class="brand-badge">M</span>
+          <span>مدار 24</span>
+        </a>
+        <a class="nav-fb" href="https://www.facebook.com/profile.php?id=61598045017624" target="_blank" rel="noopener noreferrer">
+          فيسبوك ↗
+        </a>
+      </div>
+
+      <nav class="chips" aria-label="أقسام الموقع">
+        <a class="chip active" href="#home-feed">القسم الرئيسي</a>
+        <a class="chip" href="#news">آخر الأخبار</a>
+        <a class="chip" href="#sports">الرياضة</a>
+        <a class="chip" href="#health">الطب والصحة العامة</a>
+        <a class="chip" href="#culture">الثقافة</a>
+        <a class="chip" href="#knowledge">المعرفة</a>
+        <a class="chip" href="#shop">التسوق</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <section class="hero">
+      <span class="pill">المنصة الشاملة • MADAR 24</span>
+      <h1>عالمك المتجدد في مكان واحد</h1>
+      <p>تابع آخر منشورات صفحتنا وجميع الأقسام في واجهة واحدة منظمة.</p>
+      <input class="search-input" id="searchInput" type="search" placeholder="ابحث في المنشورات، الأخبار، الرياضة، أو المنتجات..." />
+    </section>
+
+    <!-- القسم الرئيسي (يجمع كل الأقسام + منشورات فيسبوك) -->
+    <section id="home-feed">
+      <div class="section-head">
+        <h2 class="section-title main-feed">القسم الرئيسي (أحدث المنشورات)</h2>
+      </div>
+
+      <!-- إطار فيسبوك المباشر -->
+      <div class="fb-feed-box">
+        <span class="card-tag tag-fb-main">الصفحة الرئيسية</span>
+        <div class="fb-embed-wrap">
+          <iframe
+            src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fprofile.php%3Fid%3D61598045017624&tabs=timeline&width=500&height=520&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false"
+            width="500"
+            height="520"
+            style="border:none;overflow:hidden;border-radius:12px;background:#fff;"
+            scrolling="no"
+            frameborder="0"
+            allowfullscreen="true"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+          </iframe>
+        </div>
+      </div>
+
+      <!-- منشورات مجمّعة من كل الأقسام -->
+      <div class="grid" id="allFeedGrid"></div>
+    </section>
+
+    <!-- آخر الأخبار -->
+    <section id="news">
+      <div class="section-head">
+        <h2 class="section-title news">آخر الأخبار</h2>
+      </div>
+      <div class="grid">
+        <article class="card searchable" data-section="آخر الأخبار" data-tag-class="tag-news">
+          <div>
+            <span class="card-tag tag-news">آخر الأخبار</span>
+            <h3>إطلاق النسخة المطوّرة من منصة مدار 24</h3>
+            <p>تصفح الأخبار والمقالات الطبية والرياضية والثقافية مباشرة عبر الموقع مع ربط بصفحتنا على فيسبوك.</p>
+          </div>
+          <div class="card-foot"><span>مدار 24</span><span>تحديث جديد</span></div>
+        </article>
+        <article class="card searchable" data-section="آخر الأخبار" data-tag-class="tag-news">
+          <div>
+            <span class="card-tag tag-news">آخر الأخبار</span>
+            <h3>أبرز المستجدات والتقارير اليومية</h3>
+            <p>نغطي لكم أهم الأحداث والتطورات بشكل مختصر ودقيق يضعك في قلب الحدث.</p>
+          </div>
+          <div class="card-foot"><span>متابعة مستمرة</span><span>اليوم</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- قسم الرياضة -->
+    <section id="sports">
+      <div class="section-head">
+        <h2 class="section-title sports">قسم الرياضة</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card searchable" data-section="الرياضة" data-tag-class="tag-sports">
+          <div>
+            <span class="card-tag tag-sports">الرياضة</span>
+            <h3>أبرز نتائج ومباريات اليوم</h3>
+            <p>ملخص لأهم مواجهات الدوريات الأوروبية والعالمية وأخبار الأندية واللاعبين.</p>
+          </div>
+          <div class="card-foot"><span>رياضة</span><span>تغطية يومية</span></div>
+        </article>
+        <article class="card searchable" data-section="الرياضة" data-tag-class="tag-sports">
+          <div>
+            <span class="card-tag tag-sports">الرياضة</span>
+            <h3>آخر أخبار الميركاتو والصفقات</h3>
+            <p>متابعة مستمرة لتحركات الأندية وتعاقدات النجوم في أبرز الدوريات العالمية.</p>
+          </div>
+          <div class="card-foot"><span>كرة عالمية</span><span>تحديث جديد</span></div>
+        </article>
+        <article class="card searchable" data-section="الرياضة" data-tag-class="tag-sports">
+          <div>
+            <span class="card-tag tag-sports">الرياضة</span>
+            <h3>قراءة فنية للجولات الكبرى</h3>
+            <p>إحصاءات ونظرة سريعة على أداء الفرق والنجوم في المباريات الحاسمة.</p>
+          </div>
+          <div class="card-foot"><span>تحليلات</span><span>مقال مختار</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- الطب والصحة العامة -->
+    <section id="health">
+      <div class="section-head">
+        <h2 class="section-title health">الطب والصحة العامة</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card searchable" data-section="الطب والصحة العامة" data-tag-class="tag-health">
+          <div>
+            <span class="card-tag tag-health">الطب والصحة العامة</span>
+            <h3>الوقاية من الملاريا ومضاعفاتها</h3>
+            <p>إرشادات عملية حول استخدام الناموسيات، علامات الخطر المبكرة، وأهمية العلاج الصحيح.</p>
+          </div>
+          <div class="card-foot"><span>صحة عامة</span><span>اقرأ المزيد</span></div>
+        </article>
+        <article class="card searchable" data-section="الطب والصحة العامة" data-tag-class="tag-health">
+          <div>
+            <span class="card-tag tag-health">الطب والصحة العامة</span>
+            <h3>كيف تحافظ على ترطيب جسمك؟</h3>
+            <p>خطوات يومية بسيطة لتجنب الجفاف والإرهاق في الأجواء الحارة.</p>
+          </div>
+          <div class="card-foot"><span>نصائح طبية</span><span>دليل سريع</span></div>
+        </article>
+        <article class="card searchable" data-section="الطب والصحة العامة" data-tag-class="tag-health">
+          <div>
+            <span class="card-tag tag-health">الطب والصحة العامة</span>
+            <h3>متى يجب مراجعة الطبيب فوراً؟</h3>
+            <p>أهم الأعراض التحذيرية التي لا ينبغي تجاهلها أو تأجيل فحصها.</p>
+          </div>
+          <div class="card-foot"><span>إسعاف ووعي</span><span>معلومة هامة</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- الثقافة -->
+    <section id="culture">
+      <div class="section-head">
+        <h2 class="section-title culture">قسم الثقافة</h2>
+      </div>
+      <div class="grid">
+        <article class="card searchable" data-section="الثقافة" data-tag-class="tag-culture">
+          <div>
+            <span class="card-tag tag-culture">الثقافة</span>
+            <h3>قراءات في الثقافة السودانية والعربية</h3>
+            <p>إضاءات على الفنون والآداب والتاريخ المحلي وقصص ملهمة من المجتمع.</p>
+          </div>
+          <div class="card-foot"><span>ثقافة</span><span>مقال مختار</span></div>
+        </article>
+        <article class="card searchable" data-section="الثقافة" data-tag-class="tag-culture">
+          <div>
+            <span class="card-tag tag-culture">الثقافة</span>
+            <h3>ملخصات لأهم الكتب المؤثرة</h3>
+            <p>أفكار مركّزة من أبرز الإصدارات الفكرية والأدبية في دقائق قليلة.</p>
+          </div>
+          <div class="card-foot"><span>قراءة</span><span>مختارات</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- المعرفة -->
+    <section id="knowledge">
+      <div class="section-head">
+        <h2 class="section-title">قسم المعرفة</h2>
+      </div>
+      <div class="grid">
+        <article class="card searchable" data-section="المعرفة" data-tag-class="">
+          <div>
+            <span class="card-tag">المعرفة</span>
+            <h3>كيف تحمي خصوصيتك على الهاتف والإنترنت؟</h3>
+            <p>إعدادات أمان أساسية لتأمين حساباتك وتجنب الروابط المضللة.</p>
+          </div>
+          <div class="card-foot"><span>معرفة رقمية</span><span>شرح مبسط</span></div>
+        </article>
+        <article class="card searchable" data-section="المعرفة" data-tag-class="">
+          <div>
+            <span class="card-tag">المعرفة</span>
+            <h3>حقائق مدهشة في العلوم والتاريخ</h3>
+            <p>جرعة يومية من المعرفة الشيقة والإجابات الواضحة.</p>
+          </div>
+          <div class="card-foot"><span>هل تعلم؟</span><span>سلسلة يومية</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- قسم التسوق -->
+    <section id="shop">
+      <div class="section-head">
+        <h2 class="section-title shop">قسم التسوق</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card searchable" data-section="التسوق" data-tag-class="tag-shop">
+          <div>
+            <span class="card-tag tag-shop">التسوق</span>
+            <h3>منتج مميز — نموذج 1</h3>
+            <p>مساحة جاهزة لعرض وصف المنتج، المواصفات، وطريقة التوصيل.</p>
+          </div>
+          <div class="card-foot">
+            <span class="price">يُحدد السعر</span>
+            <a class="buy-btn" href="https://www.facebook.com/profile.php?id=61598045017624" target="_blank" rel="noopener noreferrer">اطلب الآن</a>
+          </div>
+        </article>
+        <article class="card searchable" data-section="التسوق" data-tag-class="tag-shop">
+          <div>
+            <span class="card-tag tag-shop">التسوق</span>
+            <h3>منتج مميز — نموذج 2</h3>
+            <p>يمكنك استبدال هذا النص بمنتجاتك الفعلية مع تفاصيل السعر والتوفر.</p>
+          </div>
+          <div class="card-foot">
+            <span class="price">يُحدد السعر</span>
+            <a class="buy-btn" href="https://www.facebook.com/profile.php?id=61598045017624" target="_blank" rel="noopener noreferrer">اطلب الآن</a>
+          </div>
+        </article>
+        <article class="card searchable" data-section="التسوق" data-tag-class="tag-shop">
+          <div>
+            <span class="card-tag tag-shop">التسوق</span>
+            <h3>منتج مميز — نموذج 3</h3>
+            <p>تواصل معنا مباشرة عبر صفحتنا للاستفسار عن العروض والكميات.</p>
+          </div>
+          <div class="card-foot">
+            <span class="price">يُحدد السعر</span>
+            <a class="buy-btn" href="https://www.facebook.com/profile.php?id=61598045017624" target="_blank" rel="noopener noreferrer">اطلب الآن</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="cta-box">
+      <h2>خلك قريب من مدار 24</h2>
+      <p>تابع صفحتنا الرسمية على فيسبوك لتصلك أحدث المنشورات أولاً بأول.</p>
+      <a class="btn-fb-lg" href="https://www.facebook.com/profile.php?id=61598045017624" target="_blank" rel="noopener noreferrer">
+        زيارة صفحة فيسبوك الرسمية
+      </a>
+    </div>
   </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> مدار 24 (MADAR 24) — جميع الحقوق محفوظة.
+    </div>
+  </footer>
+
+  <script>
+    // إغلاق نافذة الترحيب عند اختيار المواصلة للتصفح
+    const modal = document.getElementById('welcomeModal');
+    document.getElementById('browseBtn').addEventListener('click', () => {
+      modal.classList.add('hidden');
+      document.body.classList.remove('modal-open');
+    });
+
+    // تجميع أول منشور من كل قسم تلقائياً في القسم الرئيسي
+    const allFeedGrid = document.getElementById('allFeedGrid');
+    const seenSections = new Set();
+    document.querySelectorAll('article.searchable').forEach((card) => {
+      const sec = card.dataset.section;
+      if (sec && !seenSections.has(sec)) {
+        seenSections.add(sec);
+        const clone = card.cloneNode(true);
+        allFeedGrid.appendChild(clone);
+      }
+    });
+
+    // السنة الحالية
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // البحث الفوري
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll('.searchable').forEach((card) => {
+        card.classList.toggle('hidden-item', q !== '' && !card.textContent.toLowerCase().includes(q));
+      });
+    });
+
+    // تمييز القسم النشط
+    const chips = document.querySelectorAll('.chip');
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        chips.forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+      });
+    });
+  </script>
 </body>
 </html>

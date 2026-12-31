@@ -3,332 +3,101 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مدار 24 | MADAR 24</title>
+  <title>مدار 24 | فيسبوك</title>
+
+  <meta property="og:title" content="مدار 24 | MADAR 24" />
+  <meta property="og:description" content="تابع صفحة مدار 24 الرسمية على فيسبوك." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://shzly804-cmd.github.io/madar24/" />
+  <meta name="theme-color" content="#0b1120" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&display=swap" rel="stylesheet" />
+
   <style>
-    :root {
-      --navy: #0f1f38;
-      --navy-2: #182f52;
-      --gold: #c99a3a;
-      --bg: #f6f7fa;
-      --card: #ffffff;
-      --text: #1c2430;
-      --muted: #5d6a7d;
-      --border: #e3e8f0;
-    }
-    * { box-sizing: border-box; }
-    body {
+    * {
+      box-sizing: border-box;
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
+      padding: 0;
     }
-    header {
-      background: var(--navy);
-      color: #fff;
-      padding: 14px 20px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-    .nav {
-      max-width: 980px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 1.15rem;
-    }
-    .logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 2px solid var(--gold);
+
+    body {
+      font-family: 'Cairo', system-ui, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, #0b1120 60%);
+      color: #f8fafc;
+      min-height: 100vh;
       display: grid;
       place-items: center;
-      color: var(--gold);
-      font-weight: 800;
-    }
-    .nav-links {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .nav-links a {
-      color: #eef2f7;
-      text-decoration: none;
-      font-size: 0.95rem;
-    }
-    .hero {
-      background: linear-gradient(135deg, var(--navy), var(--navy-2));
-      color: #fff;
-      padding: 52px 20px;
-      text-align: center;
-    }
-    .hero h1 { margin: 0 0 10px; font-size: 2rem; }
-    .hero p { margin: 0 auto 20px; max-width: 620px; color: #dce4f0; }
-    .btn {
-      display: inline-block;
-      background: var(--gold);
-      color: var(--navy);
-      font-weight: 700;
-      padding: 10px 18px;
-      border-radius: 8px;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      font-size: 0.92rem;
-    }
-    .container {
-      max-width: 980px;
-      margin: 28px auto;
-      padding: 0 16px;
-    }
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-    .filter-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 7px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
-    .filter-btn.active {
-      background: var(--navy);
-      color: #fff;
-      border-color: var(--navy);
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-    .tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      color: var(--navy-2);
-      background: #eef2f8;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-      font-weight: 600;
-    }
-    .post-text { white-space: pre-line; margin: 0; font-size: 0.96rem; }
-    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .sec-btn {
-      background: #f1f4f9;
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.86rem;
-    }
-    .poll-box {
-      background: #f8f9fc;
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      margin-top: 8px;
-      font-size: 0.88rem;
-    }
-    .about, .suggest {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
       padding: 20px;
-      margin-top: 22px;
     }
-    input, textarea {
+
+    .card {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-family: inherit;
-      margin-bottom: 10px;
-    }
-    footer {
+      max-width: 420px;
+      background: #131c31;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 20px;
+      padding: 36px 24px;
       text-align: center;
-      color: var(--muted);
-      padding: 28px 16px;
-      font-size: 0.9rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+    }
+
+    .logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      display: grid;
+      place-items: center;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #fff;
+      margin: 0 auto 18px;
+    }
+
+    h1 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    p {
+      color: #94a3b8;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .btn-fb {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 12px;
+      background: #1877f2;
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(24, 119, 242, 0.35);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-fb:active {
+      transform: scale(0.98);
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="nav">
-      <div class="brand">
-        <div class="logo">M</div>
-        <span>مدار 24 | MADAR 24</span>
-      </div>
-      <nav class="nav-links">
-        <a href="#posts">المنشورات</a>
-        <a href="#about">عن مدار 24</a>
-        <a href="#suggest">اقترح موضوعاً</a>
-      </nav>
-    </div>
-  </header>
-
-  <section class="hero">
-    <h1>مدار 24 — MADAR 24</h1>
-    <p>مساحة متنوعة للمعرفة، الحوار، واللقطات اليومية. نشارك هنا مقتطفات مفيدة، نقاشات خفيفة، وخواطر قابلة للمشاركة.</p>
-    <a class="btn" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">زيارة صفحة فيسبوك</a>
-  </section>
-
-  <main class="container">
-    <section id="posts">
-      <div class="filters" id="filters">
-        <button class="filter-btn active" data-cat="all">الكل</button>
-        <button class="filter-btn" data-cat="تعريفي">تعريفي</button>
-        <button class="filter-btn" data-cat="نقاش">نقاش</button>
-        <button class="filter-btn" data-cat="إنتاجية">إنتاجية</button>
-        <button class="filter-btn" data-cat="خواطر">خواطر</button>
-        <button class="filter-btn" data-cat="مقارنة">مقارنة</button>
-      </div>
-      <div class="grid" id="postsGrid"></div>
-    </section>
-
-    <section id="about" class="about">
-      <h2>عن مدار 24</h2>
-      <p>أهلاً بك في <strong>مدار 24</strong> — مساحة هادئة ومتنوعة ندور فيها حول أفكار تستحق الوقوف عندها. نعتمد قاعدة <strong>70/20/10</strong>: 70% محتوى تفاعلي وخفيف، 20% محتوى مفيد وقابل للحفظ، و10% محتوى شخصي أو أصلي.</p>
-    </section>
-
-    <section id="suggest" class="suggest">
-      <h2>اقترح موضوعاً للصفحة</h2>
-      <form id="suggestForm">
-        <input type="text" id="topicTitle" placeholder="عنوان الفكرة أو الموضوع" required />
-        <textarea id="topicDetails" rows="3" placeholder="اكتب تفاصيل مختصرة للمنشور المقترح" required></textarea>
-        <button type="submit" class="btn">إرسال الاقتراح</button>
-      </form>
-      <p id="suggestStatus" style="color: var(--navy-2); font-weight: 600; margin-top: 8px;"></p>
-    </section>
+  <main class="card">
+    <div class="logo">M</div>
+    <h1>مدار 24</h1>
+    <p>اضغط على الزر أدناه للانتقال مباشرة إلى صفحتنا الرسمية على فيسبوك.</p>
+    <a class="btn-fb" href="https://www.facebook.com/profile.php?id=61598045017624" target="_blank" rel="noopener noreferrer">
+      الدخول إلى صفحة فيسبوك
+    </a>
   </main>
-
-  <footer>مدار 24 (MADAR 24) — جميع الحقوق محفوظة</footer>
-
-  <script>
-    const posts = [
-      {
-        id: 1,
-        cat: "تعريفي",
-        text: "أهلاً بك في مدار ✨\n\nهذه الصفحة وُجدت لتكون مساحتك المتنوعة بعيداً عن الضوضاء والتشتت. هنا نجمع بين معلومات سريعة، نقاشات خفيفة، خواطر، ونصائح عملية.\n\nما نوع المحتوى الذي تفضّل رؤيته أكثر هنا؟"
-      },
-      {
-        id: 2,
-        cat: "نقاش",
-        text: "لو كان بإمكانك حذف تطبيق واحد من هاتفك للأبد مقابل أن تعود لك ساعتان إضافيتان كل يوم… أي تطبيق تختار؟ ولماذا؟"
-      },
-      {
-        id: 3,
-        cat: "إنتاجية",
-        text: "قاعدة الدقيقتين البسيطة:\nإذا كانت هناك مهمة في يومك لا تستغرق أكثر من دقيقتين، فلا تؤجلها… افعلها فوراً."
-      },
-      {
-        id: 4,
-        cat: "خواطر",
-        text: "ليس كل تأخير في حياتنا عقوبة أو فشلاً؛ أحياناً يكون مجرد وقت إضافي لتنضج فيه الفكرة. 🌿"
-      },
-      {
-        id: 5,
-        cat: "مقارنة",
-        isPoll: true,
-        text: "في أوقات الفراغ… أي فريق أنت؟\n1️⃣ فريق الهدوء\n2️⃣ فريق المغامرة"
-      }
-    ];
-
-    const likes = {};
-    const votes = { quiet: 0, adventure: 0 };
-    let activeCat = "all";
-
-    const grid = document.getElementById("postsGrid");
-
-    function renderPosts() {
-      const filtered = activeCat === "all" ? posts : posts.filter(p => p.cat === activeCat);
-      grid.innerHTML = filtered.map(post => {
-        const count = likes[post.id] || 0;
-        const total = votes.quiet + votes.adventure;
-        const pQuiet = total ? Math.round((votes.quiet / total) * 100) : 0;
-        const pAdv = total ? Math.round((votes.adventure / total) * 100) : 0;
-
-        return `
-          <article class="card">
-            <div>
-              <span class="tag">${post.cat}</span>
-              <p class="post-text">${post.text}</p>
-              ${post.isPoll ? `
-                <div class="poll-box">
-                  <button class="sec-btn" onclick="vote('quiet')">تصويت: الهدوء (${pQuiet}%)</button>
-                  <button class="sec-btn" onclick="vote('adventure')">تصويت: المغامرة (${pAdv}%)</button>
-                </div>
-              ` : ""}
-            </div>
-            <div class="actions">
-              <button class="sec-btn" onclick="likePost(${post.id})">إعجاب (${count})</button>
-              <button class="sec-btn" onclick="copyPost(${post.id})">نسخ النص</button>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    window.likePost = function(id) {
-      likes[id] = (likes[id] || 0) + 1;
-      renderPosts();
-    };
-
-    window.vote = function(choice) {
-      votes[choice] += 1;
-      renderPosts();
-    };
-
-    window.copyPost = function(id) {
-      const post = posts.find(p => p.id === id);
-      if (!post) return;
-      navigator.clipboard?.writeText(post.text);
-    };
-
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeCat = btn.dataset.cat;
-        renderPosts();
-      });
-    });
-
-    document.getElementById("suggestForm").addEventListener("submit", e => {
-      e.preventDefault();
-      <a href="https://www.facebook.com/profile.php?id=61598045017624" target="_blank" rel="noopener noreferrer">تابعنا على فيسبوك</a>
-
-      document.getElementById("suggestStatus").textContent = "تم تسجيل اقتراحك بنجاح ضمن مسودات مدار 24.";
-      e.target.reset();
-    });
-
-    renderPosts();
-  </script>
 </body>
 </html>
